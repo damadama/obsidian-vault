@@ -1,0 +1,16 @@
+# Obsidian: 端末ごとに変わる設定は共有しない
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspaces.json
+.obsidian/cache
+.trash/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 秘密情報
+.env
+*.key
+*.pem
