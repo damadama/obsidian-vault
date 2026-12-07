@@ -1,0 +1,40 @@
+---
+name: artifacts
+description: Claudeが作った成果物の一覧（ホワイトボード・ドキュメント・シート・アプリ・コードのリポジトリ）。中身はリンク先を開く
+type: topic
+updated: 2026-12-08
+aliases: [成果物, アーティファクト, ホワイトボード, リポジトリ一覧]
+source: claude
+tags: [ai-memory]
+---
+## ルール
+- Claudeが成果物を作ったら、ここに1行追加する（名前｜種類｜URLまたは場所｜用途｜作成・更新日）
+- 中身はコピーしない。決まった内容の要点だけ関係する areas/ に書き、全文はリンク先を開く
+- claude.ai のURLは本人のアカウントでしか開けない（他のAIは中身を読めない）。他のAIに必要な要点は areas/ に書いておく
+
+## claude.ai の成果物
+| 名前 | 種類 | URL | 用途 | 日付 |
+|---|---|---|---|---|
+| 物販システムの全体図 | ホワイトボード | https://claude.ai/artifact/2TjRvbNgrRoozUMjKRjkYs | アプリ・Supabase・GitHub・外部サービスのつながり。要点→[[areas/overseas-resale-system]] | 2026-12-06 |
+| eBay AI組織 構築プラン | ホワイトボード | https://claude.ai/artifact/SNe6BoAT3YpkvWzndzoa4i | AI担当の役割分担と作る順番。要点→[[areas/overseas-resale-system]] | 2026-12-05 |
+| 海外輸出システム 安定化・DB移行 構築案 | ドキュメント | https://claude.ai/artifact/A4eghZ7guBQDwUdawsgKGa | Supabase移行の設計（テーブル・SKU・フェーズ・監視）。要点→[[areas/overseas-resale-system]] | 2026-12-01〜04 |
+| T470s Ubuntu化＆メルカリ参照ツール 常時稼働セットアップ手順 | ドキュメント | https://claude.ai/artifact/EaVEnFr5WhagEJsbhUzxST | ThinkPadのOS入れ替え・常時稼働設定・cron | 2026-11-26 |
+| eBay ジャンル別 回転率分析レポート | ドキュメント | https://claude.ai/artifact/3rJob1UuPhoVuZ48GyvEmZ | 39キーワードのSell-through比較とジャンル配分の決定。要点→[[areas/overseas-resale]] | 2026-11-30 |
+| eBay輸出リサーチの流れ（全体図） | デザイン | https://claude.ai/artifact/DgxFXotvL7643MPELnN5i5 | リサーチの流れの図 | 2026-11-29 |
+| eBay リサーチ＆出品ツール | Webページ | https://claude.ai/artifact/LTgm5282pg3GHyixVqD2nb | リサーチ・出品補助のツール | 2026-11-17 |
+| eBay輸出 仕入れ候補リスト | シート | https://claude.ai/artifact/87fiukuGkS37wZcqA2tt1h | 初期の仕入れ候補リスト（現在はGoogleスプシ→Supabaseに移行） | 2026-11-16 |
+| 海外発送料金表（重量別・JPY） | シート | https://claude.ai/artifact/15Jap2mvxoFPffxHEoBpGr | 重量別の海外発送料金 | 2026-11-14 |
+| Untitled | ドキュメント | https://claude.ai/artifact/7UAaAd3uXjH5kVLWgyALd6 | 中身は空（不要なら削除してよい） | 2026-12-05 |
+
+## コード（GitHub damadama）
+| リポジトリ | 公開 | 用途 |
+|---|---|---|
+| kodama-zaiko | 非公開 | 在庫管理Webアプリ（Next.js＋Supabase）。pushでCloudflareに自動公開 |
+| furima-img | 公開（全体図より） | 画像DLスマホアプリ・Chrome拡張・中継サーバーの控え |
+| kodama-thinkpad | 非公開 | ThinkPadのツール（soldcheck・mercari_watch）の毎日バックアップと手順書 HANDOVER.md |
+| obsidian-vault | 非公開 | この保管庫（AI共通のナレッジ） |
+
+## Supabase上のコード
+- Edge Function `ebay`: eBay連携・在庫数変更・AIで出品文作成
+- Edge Function `furima-images`: 仕入れサイトの商品ページから画像を取る中継
+- GitHubにあるのは控え。直したらSupabaseへの再デプロイが必要
