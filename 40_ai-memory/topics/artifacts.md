@@ -29,7 +29,7 @@ tags: [ai-memory]
 ## コード（GitHub damadama）
 | リポジトリ | 公開 | 用途 |
 |---|---|---|
-| kodama-zaiko | 非公開 | 在庫管理Webアプリ（Next.js＋Supabase）。pushでCloudflareに自動公開 |
+| kodama-zaiko | 非公開 | 在庫管理Webアプリ（Vite＋React PWA＋Supabase、以前は Next.js と記載）。pushでCloudflare Workersに自動公開 https://kodama-zaiko.kodamashoji-jp.workers.dev |
 | furima-img | 公開（全体図より） | 画像DLスマホアプリ・Chrome拡張・中継サーバーの控え |
 | kodama-thinkpad | 非公開 | ThinkPadのツール（soldcheck・mercari_watch）の毎日バックアップと手順書 HANDOVER.md |
 | obsidian-vault | 非公開 | この保管庫（AI共通のナレッジ） |
