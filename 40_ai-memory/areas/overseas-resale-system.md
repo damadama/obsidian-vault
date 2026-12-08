@@ -2,7 +2,7 @@
 name: overseas-resale-system
 description: 海外物販のシステム設計（全体構成・Supabaseのテーブル・SKU規則・移行フェーズ・監視・AI組織の作る順番）
 type: area
-updated: 2026-12-08
+updated: 2026-12-09
 aliases: [物販システム, DB移行, Supabase移行, AI組織, kaigai-yushutsu]
 links: ["[[物販システム構成]]", "[[areas/overseas-resale]]", "[[topics/artifacts]]"]
 source: claude
@@ -11,6 +11,9 @@ tags: [ai-memory]
 ## 全体構成（ホワイトボード「物販システムの全体図」2026-12-06）
 - 中心: Supabase（DB 27表）。使う画面→在庫管理アプリ（kodama-zaiko、スマホ/PC）、画像DLアプリ（furima-img）、Chrome拡張（PC、サーバー不使用）
 - Edge Function `ebay`（eBay操作・在庫数変更・AI出品文）、`furima-images`（画像取得の中継）
+- `furima-images` はメルカリShopsだけ Cloudflare Browser Rendering（Browser Run、REST APIの content）でページを表示して画像を集める。設定はSupabaseシークレット `CF_ACCOUNT_ID`・`CF_BR_TOKEN`（CloudflareのAPIトークン名 furima-browser、権限 Browser Run: Edit、アカウントは kodamashoji.jp@gmail.com）。Workers Free枠: 1日10分・REST 1分6回 (2026-12)
+- Chrome拡張 v1.5.1: メルカリShopsで「似た商品」（smallサイズ）の画像を拾わないよう修正（以前は別商品の画像が混ざっていた）(2026-12)
+- メルカリの非公開API（匿名トークンを真似る方法）は規約上グレーなため使わない判断。Cloudflareのブラウザ方式もサーバーからの自動アクセスでグレーな点は残るが、ログインしないためメルカリアカウントへの影響はない、と本人了承の上で採用 (2026-12)
 - Googleスプシ（仕入れリスト）とDBはApps Scriptで同期。ThinkPadはSold確認・メルカリ参照の結果をDBへ（予備機 mizukipc）
 
 ## DB移行の設計（ドキュメント「安定化・DB移行 構築案」）
