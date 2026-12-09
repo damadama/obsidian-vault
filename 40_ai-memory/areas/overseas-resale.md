@@ -2,7 +2,7 @@
 name: overseas-resale
 description: 海外物販（兒玉商事・eBay・仕入れリサーチ・Supabase移行・ThinkPad代行）
 type: area
-updated: 2026-12-09
+updated: 2026-12-10
 aliases: [海外物販, 物販, eBay, 兒玉商事, 個人事業主]
 links: ["[[海外物販-概要]]", "[[仕入れリサーチのルール]]", "[[物販システム構成]]", "[[ThinkPad停止時の切り替え手順]]", "[[出品アシスト手順]]"]
 source: claude
@@ -17,6 +17,8 @@ tags: [ai-memory]
 - 検討中: Facebookビジネスページを作りeBayと連携
 - 物販用Gmail: kodamashoji.jp@gmail.com（以前は damadama.claud.con@gmail.com と誤記録）
 - 2026-12時点でeBayのリスティングが停止中。解除後に本番確認、それまでSandboxで試す
+- eBay制限の経緯: 12/1頃「unusual selling activity」で売上金を配達確認2日後まで保留 → 翌日「未解決の問題」で出金保留・出品/修正不可・全出品非表示（期限12/11）(2026-12)
+- 2026-12-10時点: Seller Hubに「Verification in progress」（未解決の問題への対応は提出済み・審査待ち）。出品中37件（合計$4,786）の各出品に「Policy violation（修正まで非表示）」表示。違反理由は未確認（各出品のResolveと通知メールで確認予定）(2026-12)
 
 ## 仕入れリサーチのルール
 - 対象: 販売価格100〜300ドル（範囲は変更可能にしたい）。粗利率10%程度でもリスト掲載可

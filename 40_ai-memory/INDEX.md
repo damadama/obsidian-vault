@@ -2,7 +2,7 @@
 name: INDEX
 description: AI記憶の索引。AIは作業の最初にこのファイルだけを読み、必要なファイルを選んで開く
 type: index
-updated: 2026-12-09
+updated: 2026-12-10
 source: claude
 tags: [ai-memory]
 ---
@@ -26,7 +26,7 @@ tags: [ai-memory]
 |---|---|---|
 | profile.md | Mizukiの基本情報（居住地・仕事・活動の全体像） | 2026-12-08 |
 | preferences.md | AIへの応答スタイルの希望 | 2026-12-08 |
-| areas/overseas-resale.md | 海外物販（兒玉商事・eBay・仕入れリサーチ・Supabase移行・ThinkPad代行・出品アシスト手順） | 2026-12-09 |
+| areas/overseas-resale.md | 海外物販（兒玉商事・eBay・仕入れリサーチ・Supabase移行・ThinkPad代行・出品アシスト手順・eBay制限の状況） | 2026-12-10 |
 | areas/overseas-resale-system.md | 物販システム設計（全体構成・DBテーブル・SKU規則・移行フェーズ・AI組織・在庫管理アプリの機能） | 2026-12-09 |
 | areas/real-estate-portfolio.md | 不動産投資の方針・3段階ロードマップ・金融機関・洲崎町アパート | 2026-12-08 |
 | areas/property-due-diligence.md | 個別物件の検討（北九州・福岡・下関、アレス上田中など） | 2026-12-08 |
