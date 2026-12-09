@@ -38,4 +38,4 @@ tags: [ai-memory]
 | topics/artifacts.md | Claudeが作った成果物とリポジトリの一覧（URL付き） | 2026-12-08 |
 | topics/investing.md | 株式投資・副収入の関心 | 2026-12-08 |
 | topics/misc.md | その他（資格勉強など） | 2026-12-08 |
-| logs/ | 会話ごとの要約（grepで検索して使う） | 2026-12-09 |
+| logs/ | 会話ごとの要約（grepで検索して使う） | 2026-12-10 |
