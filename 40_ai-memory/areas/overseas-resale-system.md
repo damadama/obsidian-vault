@@ -66,4 +66,4 @@ tags: [ai-memory]
 - 売上ダッシュボード（2026-12-10 決定）: 在庫確認アプリの中に「売上」画面（/sales）を追加する形を本人が選択。eBayの注文（Fulfillment API）とお金の動き（Finances API：手数料・広告費・送料ラベル・返金）を取り込み、注文の商品をSKU→eBay出品との対応→手動の順で仕入れリストに結び付けて仕入れ価格（送料込み）を引き、月別の売上・利益・利益率を出す (2026-12)
 - 送料ラベルはeBay経由（CPaSS）で購入している（本人回答 2026-12-10）。そのためFinances APIの送料ラベルとして取れる前提 (2026-12)
 - 売上の円換算はPayoneerの実際の両替レートを使う（本人指定 2026-12-10）。アプリの「両替の記録」に出金したUSDと入金された円を入れ、その月の平均レートで換算。その月に両替がなければ直近の両替レート（なければ相場）を仮で使う (2026-12)
-- 売上ダッシュボードの実装はブランチ sales-dashboard（kodama-zaiko）に置いた。DB変更（20261211_sales_dashboard.sql）は2026-12-11に本番適用済み。ebay関数の再デプロイ・mainへのマージは未了。公開後に本人がeBayと「もう一度連携」して売上を読む許可（sell.fulfillment.readonly・sell.finances）を追加する必要あり (2026-12-10)
+- 売上ダッシュボードの実装は kodama-zaiko（ブランチ sales-dashboard → main）。DB変更（20261211_sales_dashboard.sql）適用・ebay関数v15デプロイ・mainへのマージ（公開）は2026-12-11に完了。公開後に本人がeBayと「もう一度連携」して売上を読む許可（sell.fulfillment.readonly・sell.finances）を追加する必要あり (2026-12-10)
