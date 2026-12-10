@@ -2,7 +2,7 @@
 name: overseas-resale-system
 description: 海外物販のシステム設計（全体構成・Supabaseのテーブル・SKU規則・移行フェーズ・監視・AI組織の作る順番）
 type: area
-updated: 2026-12-09
+updated: 2026-12-10
 aliases: [物販システム, DB移行, Supabase移行, AI組織, kaigai-yushutsu]
 links: ["[[物販システム構成]]", "[[areas/overseas-resale]]", "[[topics/artifacts]]"]
 source: claude
@@ -63,3 +63,7 @@ tags: [ai-memory]
 - migrate.gs のアプリ追加分のシート書き戻しは動作確認済み (2026-12-07)
 - 残り: eBayの編集制限が解除されたら在庫数変更・出品前チェック・出品を試す。フェーズ3（シート表示専用）は未着手
 - 仕入れ先の送料に幅があるとき（メルカリShopsの例 ¥550〜1,310）は、仕入れ価格との比較に最低額を使う（2026-12-10 本人了承。在庫アプリは対応済み）
+- 売上ダッシュボード（2026-12-10 決定）: 在庫確認アプリの中に「売上」画面（/sales）を追加する形を本人が選択。eBayの注文（Fulfillment API）とお金の動き（Finances API：手数料・広告費・送料ラベル・返金）を取り込み、注文の商品をSKU→eBay出品との対応→手動の順で仕入れリストに結び付けて仕入れ価格（送料込み）を引き、月別の売上・利益・利益率を出す (2026-12)
+- 送料ラベルはeBay経由（CPaSS）で購入している（本人回答 2026-12-10）。そのためFinances APIの送料ラベルとして取れる前提 (2026-12)
+- 売上の円換算はPayoneerの実際の両替レートを使う（本人指定 2026-12-10）。アプリの「両替の記録」に出金したUSDと入金された円を入れ、その月の平均レートで換算。その月に両替がなければ直近の両替レート（なければ相場）を仮で使う (2026-12)
+- 売上ダッシュボードの実装はブランチ sales-dashboard（kodama-zaiko）に置いた。DB変更（20261211_sales_dashboard.sql）の適用・ebay関数の再デプロイ・mainへのマージは未了。公開後に本人がeBayと「もう一度連携」して売上を読む許可（sell.fulfillment.readonly・sell.finances）を追加する必要あり (2026-12-10)
