@@ -35,7 +35,7 @@ tags: [ai-memory]
 | areas/dev-projects.md | 開発系プロジェクト（TochiMap・投資シミュレーター・アルゴ取引） | 2026-12-08 |
 | people/family.md | 家族構成 | 2026-12-08 |
 | topics/dev-accounts.md | GitHub・Google・Supabaseのアカウント使い分け | 2026-12-08 |
-| topics/artifacts.md | Claudeが作った成果物とリポジトリの一覧（URL付き） | 2026-12-08 |
+| topics/artifacts.md | Claudeが作った成果物とリポジトリの一覧（URL付き） | 2026-12-14 |
 | topics/investing.md | 株式投資・副収入の関心 | 2026-12-08 |
 | topics/misc.md | その他（資格勉強など） | 2026-12-08 |
 | logs/ | 会話ごとの要約（grepで検索して使う） | 2026-12-14 |

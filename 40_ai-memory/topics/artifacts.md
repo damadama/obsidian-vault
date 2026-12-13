@@ -2,7 +2,7 @@
 name: artifacts
 description: Claudeが作った成果物の一覧（ホワイトボード・ドキュメント・シート・アプリ・コードのリポジトリ）。中身はリンク先を開く
 type: topic
-updated: 2026-12-08
+updated: 2026-12-14
 aliases: [成果物, アーティファクト, ホワイトボード, リポジトリ一覧]
 source: claude
 tags: [ai-memory]
@@ -15,6 +15,7 @@ tags: [ai-memory]
 ## claude.ai の成果物
 | 名前 | 種類 | URL | 用途 | 日付 |
 |---|---|---|---|---|
+| 出品アシスト Python定期実行化の設計 | ドキュメント | https://claude.ai/artifact/6yDZdq7oCbSMKvG684tjo5 | 出品アシストをThinkPadのPython定期実行に組み直す設計と段階。要点→[[areas/overseas-resale]] | 2026-12-13 |
 | 物販システムの全体図 | ホワイトボード | https://claude.ai/artifact/2TjRvbNgrRoozUMjKRjkYs | アプリ・Supabase・GitHub・外部サービスのつながり。要点→[[areas/overseas-resale-system]] | 2026-12-06 |
 | eBay AI組織 構築プラン | ホワイトボード | https://claude.ai/artifact/SNe6BoAT3YpkvWzndzoa4i | AI担当の役割分担と作る順番。要点→[[areas/overseas-resale-system]] | 2026-12-05 |
 | 海外輸出システム 安定化・DB移行 構築案 | ドキュメント | https://claude.ai/artifact/A4eghZ7guBQDwUdawsgKGa | Supabase移行の設計（テーブル・SKU・フェーズ・監視）。要点→[[areas/overseas-resale-system]] | 2026-12-01〜04 |
