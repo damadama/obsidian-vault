@@ -27,4 +27,7 @@ tags: [ai-memory]
 - SSHのログインユーザーは mizuki、sudoはパスワード必須のまま（sudoは本人が実行）(2026-12)（一時は専用ユーザー＋sudo許可リスト案で進める予定だった）
 - mizukipcの C:\Users\windu\kodama をこのチャットに接続済み (2026-12)
 - 検証: このチャットのWindowsシェルは隔離VMで、許可リスト外のThinkPad（LAN・SSH）に接続不可。開通方法: まずTailscale導入後に「Package managers only」＋ThinkPadのTailscaleホスト名だけ許可で試し、通らなければ「All domains」(2026-12)（以前は最初から All domains の予定）
-- Claude用SSH鍵: C:\Users\windu\kodama\claude-ssh\id_thinkpad（ThinkPadの mizuki に登録予定）(2026-12)
+- Claude用SSH鍵: C:\Users\windu\kodama\claude-ssh\id_thinkpad（ThinkPadの mizuki に登録済み、from=mizukipcのTailscale IPに限定）(2026-12)
+- SSH開通: 許可ウェブサイトに mizuki-thinkpad-t470s.taildb2a06.ts.net だけ追加で接続成功（All domains不要）。Claudeは kodama/claude-ssh/tp で接続 (2026-12)
+- Tailscale: ThinkPad 100.127.229.87、mizukipc 100.78.34.59 (2026-12)
+- 残り: ThinkPadのパスワードSSH無効化の設定ファイルを本人が書き直す (2026-12)

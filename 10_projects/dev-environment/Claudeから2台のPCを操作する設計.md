@@ -2,7 +2,7 @@
 created: 2026-12-14
 source: claude
 tags: [dev-environment, 設計]
-status: 導入中（開通方法1: ネットワーク設定を全許可で進行）
+status: 導入中（SSH開通済み。パスワードSSH無効化の修正待ち）
 ---
 # Claudeから Windows PC と Ubuntu PC を操作する設計
 
@@ -150,3 +150,10 @@ status: 導入中（開通方法1: ネットワーク設定を全許可で進行
   1. 先にThinkPadとmizukipcにTailscaleを導入
   2. ネットワーク設定は「Package managers only」＋許可ドメインにThinkPadのTailscaleホスト名だけを追加して試す
   3. 通らなければ「All domains」に切り替える
+
+### SSH開通（2026-12-14 06:08）
+- 設定 → 機能 → ファイルの作成と編集 → 許可ウェブサイト（標準のダウンロードサイトのみ）に `mizuki-thinkpad-t470s.taildb2a06.ts.net` だけを追加 → このチャットからSSHが通った。**All domains は不要**
+- Tailscale: ThinkPad 100.127.229.87、mizukipc 100.78.34.59（同じアカウント）
+- 接続スクリプト: `kodama/claude-ssh/tp`（Claudeは `bash ~/mnt/kodama/claude-ssh/tp 'コマンド'` で実行）。known_hosts も同じフォルダ
+- authorized_keys のClaude鍵に `from="100.78.34.59"` を追加（mizukipcのTailscale経由だけ受け付け）。バックアップ ~/.ssh/authorized_keys.bak-claude
+- 要修正: `/etc/ssh/sshd_config.d/10-claude.conf` に `\n` が文字のまま入り1行になっており、パスワードでのSSHログインがまだ有効（確認時に publickey,password と表示）。本人がsudoで書き直す
