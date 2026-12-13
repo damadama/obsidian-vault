@@ -2,7 +2,7 @@
 created: 2026-12-14
 source: claude
 tags: [dev-environment, 設計]
-status: 設計案（4点決定。経路Aはネットワーク制限で未開通）
+status: 導入中（開通方法1: ネットワーク設定を全許可で進行）
 ---
 # Claudeから Windows PC と Ubuntu PC を操作する設計
 
@@ -134,3 +134,13 @@ status: 設計案（4点決定。経路Aはネットワーク制限で未開通�
   1. Claudeのネットワーク設定を「すべてのドメインを許可」にする（ツールの説明上、その場合はSSH・LAN接続が可能になる）。鍵はVMから見える kodama フォルダ内に置く必要がある
   2. Computer use でWindowsのターミナルを画面操作して ssh する（遅いが設定変更不要）
   3. mizukipc か ThinkPad で Claude Code を動かし remote-control で操作（このチャットとは別セッション）
+
+### 開通方法の決定と導入手順（2026-12-14 05:51）
+- 本人が方法1（Claudeのネットワーク設定を「すべてのドメインを許可」）を選択
+- Claude用SSH鍵を作成: `C:\Users\windu\kodama\claude-ssh\id_thinkpad`（ed25519、コメント claude@mizukipc）。秘密鍵はこのフォルダの外に出さない・gitに入れない
+- 本人作業
+  1. Claudeの設定 → Capabilities → Code execution and file creation → Allow network egress をオン、Domain allowlist を All domains（出典: https://support.claude.com/en/articles/12111783）
+  2. ThinkPadで openssh-server 有効化、公開鍵を mizuki の authorized_keys に登録、`/etc/ssh/sshd_config.d/10-claude.conf` でパスワードSSHとrootログインを無効化、Tailscale導入
+  3. mizukipc に Tailscale を入れて同じアカウントでログイン
+- その後Claudeが、このチャットから LAN（192.168.11.23）と Tailscale のIPの両方でSSH接続を確認する
+- 後で行う: Tailscale のIPが分かったら authorized_keys に `from=` 制限を追加
