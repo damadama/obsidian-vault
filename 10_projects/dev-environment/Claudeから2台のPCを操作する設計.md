@@ -144,3 +144,9 @@ status: 導入中（開通方法1: ネットワーク設定を全許可で進行
   3. mizukipc に Tailscale を入れて同じアカウントでログイン
 - その後Claudeが、このチャットから LAN（192.168.11.23）と Tailscale のIPの両方でSSH接続を確認する
 - 後で行う: Tailscale のIPが分かったら authorized_keys に `from=` 制限を追加
+
+### 進め方の変更（2026-12-14 05:56）
+- 「All domains」のリスク（プロンプトインジェクション、kodamaフォルダの鍵・設定ファイルやThinkPad・家のLANへの到達）を確認したうえで、本人が次の順番に決定
+  1. 先にThinkPadとmizukipcにTailscaleを導入
+  2. ネットワーク設定は「Package managers only」＋許可ドメインにThinkPadのTailscaleホスト名だけを追加して試す
+  3. 通らなければ「All domains」に切り替える

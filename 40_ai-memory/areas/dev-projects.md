@@ -26,5 +26,5 @@ tags: [ai-memory]
 - 決定: 主経路はmizukipc経由のSSH、remote-controlは長い作業だけ。Windowsの接続フォルダは %USERPROFILE%\kodama\。外出先からも操作するのでTailscaleを導入 (2026-12)
 - SSHのログインユーザーは mizuki、sudoはパスワード必須のまま（sudoは本人が実行）(2026-12)（一時は専用ユーザー＋sudo許可リスト案で進める予定だった）
 - mizukipcの C:\Users\windu\kodama をこのチャットに接続済み (2026-12)
-- 検証: このチャットのWindowsシェルは隔離VMで、許可リスト外のThinkPad（LAN・SSH）に接続不可。開通方法はClaudeのネットワーク設定を「All domains」にする方法に決定 (2026-12)
+- 検証: このチャットのWindowsシェルは隔離VMで、許可リスト外のThinkPad（LAN・SSH）に接続不可。開通方法: まずTailscale導入後に「Package managers only」＋ThinkPadのTailscaleホスト名だけ許可で試し、通らなければ「All domains」(2026-12)（以前は最初から All domains の予定）
 - Claude用SSH鍵: C:\Users\windu\kodama\claude-ssh\id_thinkpad（ThinkPadの mizuki に登録予定）(2026-12)
