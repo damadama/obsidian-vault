@@ -24,4 +24,6 @@ tags: [ai-memory]
 - 案の骨子: GitHubをコードの正本、クラウドでPR作成 → mizukipc経由のSSHでThinkPadに反映（経路A）、長い作業はThinkPadのClaude Code remote-control（経路B）(2026-12)
 - 現状: このチャットから見えるのはmizukipcのみ、接続フォルダ0件。ThinkPad固定IP 192.168.11.23 (2026-12)
 - 決定: 主経路はmizukipc経由のSSH、remote-controlは長い作業だけ。Windowsの接続フォルダは %USERPROFILE%\kodama\。外出先からも操作するのでTailscaleを導入 (2026-12)
-- 本人はClaudeにThinkPadでsudoも実行させたい。専用ユーザーとsudoの範囲は検討中 (2026-12)（以前は4点すべて未決定）
+- SSHのログインユーザーは mizuki、sudoはパスワード必須のまま（sudoは本人が実行）(2026-12)（一時は専用ユーザー＋sudo許可リスト案で進める予定だった）
+- mizukipcの C:\Users\windu\kodama をこのチャットに接続済み (2026-12)
+- 検証: このチャットのWindowsシェルは隔離VMで、許可リスト外のThinkPad（LAN・SSH）に接続不可。開通方法（ネットワーク設定を全許可／Computer use／Claude Code remote-control）は未決定 (2026-12)

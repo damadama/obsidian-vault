@@ -2,7 +2,7 @@
 created: 2026-12-14
 source: claude
 tags: [dev-environment, 設計]
-status: 設計案（3点決定・SSHユーザーとsudoの範囲は検討中）
+status: 設計案（4点決定。経路Aはネットワーク制限で未開通）
 ---
 # Claudeから Windows PC と Ubuntu PC を操作する設計
 
@@ -122,3 +122,15 @@ status: 設計案（3点決定・SSHユーザーとsudoの範囲は検討中）
   - それ以外のroot操作はClaudeがコマンドを示し、本人が実行するか許可リストに追加する
   - SSHはTailscale経由だけ受け付け、authorized_keys の `from=` で mizukipc に限定
 - 別案: 専用ユーザーにパスワードなしの全sudo。便利だが、鍵が漏れるとThinkPad全体を乗っ取られる
+
+### 更新（2026-12-14 05:49）
+- 2: SSHのログインユーザーは `mizuki`、sudoはパスワード必須のまま → 決定（専用ユーザー＋許可リスト案は不採用）。sudoが要る操作はClaudeがコマンドを示し、本人が実行する
+- Windowsの接続フォルダ `C:\Users\windu\kodama` をこのチャットに接続済み
+
+### 検証結果（2026-12-14）: 経路Aはこのままでは使えない
+- このチャットの「Windowsのシェル」は、Windows上の隔離されたLinux VM（実際のWindowsのシェルではない）
+- VMのネットワークはアカウントの許可リスト経由のみ。ThinkPad（192.168.11.23:22）への接続は「host is not on the allow list」で拒否、直接接続は Network is unreachable
+- 開通させる方法の候補
+  1. Claudeのネットワーク設定を「すべてのドメインを許可」にする（ツールの説明上、その場合はSSH・LAN接続が可能になる）。鍵はVMから見える kodama フォルダ内に置く必要がある
+  2. Computer use でWindowsのターミナルを画面操作して ssh する（遅いが設定変更不要）
+  3. mizukipc か ThinkPad で Claude Code を動かし remote-control で操作（このチャットとは別セッション）
