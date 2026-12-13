@@ -2,7 +2,7 @@
 created: 2026-12-14
 source: claude
 tags: [dev-environment, 設計]
-status: 設計案（未決定4点あり）
+status: 設計案（3点決定・SSHユーザーとsudoの範囲は検討中）
 ---
 # Claudeから Windows PC と Ubuntu PC を操作する設計
 
@@ -106,3 +106,19 @@ status: 設計案（未決定4点あり）
 2. ClaudeのSSHログイン先: 今の `mizuki` ユーザー（sudoはパスワード必須のまま）か、専用ユーザーを作るか
 3. Windowsで接続する作業フォルダ: 既存の `%USERPROFILE%\kodama\` でよいか
 4. 外出先からも操作したいか（Tailscaleを入れるか）
+
+### 決定事項（2026-12-14）
+- 1: 経路A（mizukipc経由のSSH）をメイン、経路B（remote-control）は長い作業だけ → 決定
+- 3: Windowsの接続フォルダは `%USERPROFILE%\kodama\` → 決定
+- 4: 外出先からも操作する → Tailscaleを両機に導入（段階5を実施対象に）
+- 2: 本人はClaudeにsudoも実行させたい → 専用ユーザー＋sudoの範囲を検討中（下記）
+
+### sudoの扱い（検討中の案）
+- 専用ユーザーを作るだけでは安全にならない。パスワードなしの全sudoはどのユーザーでもroot権限と同じ
+- SSHでは私がパスワードを入力できない（受け取るべきでもない）ため、Claudeに実行させるsudoは NOPASSWD 設定が必要
+- 推奨案: 専用ユーザー `claude` を作り
+  - `sudo -u mizuki` はパスワードなしで許可（ジョブ・crontab・ツールのファイルは mizuki のもの）
+  - rootでの実行は /etc/sudoers.d/claude に書いたコマンドだけパスワードなしで許可（例: apt、systemctl、journalctl）
+  - それ以外のroot操作はClaudeがコマンドを示し、本人が実行するか許可リストに追加する
+  - SSHはTailscale経由だけ受け付け、authorized_keys の `from=` で mizukipc に限定
+- 別案: 専用ユーザーにパスワードなしの全sudo。便利だが、鍵が漏れるとThinkPad全体を乗っ取られる

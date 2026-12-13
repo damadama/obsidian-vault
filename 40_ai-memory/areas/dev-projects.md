@@ -23,4 +23,5 @@ tags: [ai-memory]
 - 設計案を作成 → [[Claudeから2台のPCを操作する設計]]（10_projects/dev-environment/）(2026-12)
 - 案の骨子: GitHubをコードの正本、クラウドでPR作成 → mizukipc経由のSSHでThinkPadに反映（経路A）、長い作業はThinkPadのClaude Code remote-control（経路B）(2026-12)
 - 現状: このチャットから見えるのはmizukipcのみ、接続フォルダ0件。ThinkPad固定IP 192.168.11.23 (2026-12)
-- 未決定: 主経路（SSHか remote-control か）、SSHのログインユーザー、Windowsの接続フォルダ（%USERPROFILE%\kodama\ 案）、Tailscale導入 (2026-12)
+- 決定: 主経路はmizukipc経由のSSH、remote-controlは長い作業だけ。Windowsの接続フォルダは %USERPROFILE%\kodama\。外出先からも操作するのでTailscaleを導入 (2026-12)
+- 本人はClaudeにThinkPadでsudoも実行させたい。専用ユーザーとsudoの範囲は検討中 (2026-12)（以前は4点すべて未決定）
