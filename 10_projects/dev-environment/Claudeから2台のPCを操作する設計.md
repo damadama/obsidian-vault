@@ -1,0 +1,108 @@
+---
+created: 2026-12-14
+source: claude
+tags: [dev-environment, 設計]
+status: 設計案（未決定4点あり）
+---
+# Claudeから Windows PC と Ubuntu PC を操作する設計
+
+関連: [[ThinkPad停止時の切り替え手順]] / [[物販システム構成]] / [[出品アシスト手順]]
+
+## 1. 目的
+- Claudeが2台のPCで「コードを書く → 反映する → 動作確認する → 記録する」まで進め、本人の手作業を「判断と承認」だけに減らす
+- 本番で動いているジョブ（soldcheck・mercari_watch・listing_assist）を止めずに改修できるようにする
+
+## 2. 現状（2026-12-14 時点の事実）
+- このチャット（Claudeデスクトップアプリ経由）からつながっているのは **Windows PC（mizukipc）だけ**。接続フォルダはまだ0件
+- ThinkPad T470s（Ubuntu、ホスト名 mizuki-ThinkPad-T470s、ユーザー mizuki）は、このチャットからは直接見えない
+- ThinkPadの固定IP: 192.168.11.23（ルーター BUFFALO WSR-3000AX4P のDHCP固定割り当て）。RDP（gnome-remote-desktop）は設定済み
+- ThinkPadではcronで soldcheck・mercari_watch・listing_assist が常時稼働。コードは damadama/kodama-thinkpad に毎日バックアップ
+- mizukipc は ThinkPad の代行機（%USERPROFILE%\kodama\、タスクスケジューラ \kodama\ に停止状態で登録）
+- Claudeのクラウド作業環境からはメルカリ・ラクマ・Yahoo!フリマ・Supabaseに接続できない → 実データでの確認は2台のPCでしかできない
+- 本人の当初案: ThinkPadは Claude Code の remote-control、Windowsは Computer use で操作
+
+## 3. 全体構成
+
+```
+            ┌──────────── GitHub（damadama）────────────┐
+            │ コードの正本: kodama-thinkpad / kodama-zaiko │
+            │ 記録の正本:   obsidian-vault               │
+            └───────▲─────────────▲──────────────▲──────┘
+                    │push/PR      │pull          │pull
+   ┌────────────────┴──┐   ┌──────┴────────┐   ┌─┴───────────────────┐
+   │ Claudeクラウド環境 │   │ Windows        │   │ Ubuntu ThinkPad      │
+   │ ・コードを書く     │   │ mizukipc       │   │ T470s                │
+   │ ・テスト・PR作成   │   │ ・GUI/ブラウザ │──▶│ ・常時稼働ジョブ     │
+   │ ・設計Doc・記録    │   │ ・Officeなど   │SSH│ ・Linuxでの実行確認  │
+   │ ※外部サイト不可   │   │ ・ThinkPad代行 │   │                      │
+   └────────────────────┘   └───────────────┘   └──────────────────────┘
+```
+
+### 役割分担
+| 場所 | 役割 | Claudeの操作手段 |
+|---|---|---|
+| クラウド作業環境 | コード作成・単体テスト・PR作成・設計Doc・保管庫への記録 | 直接（このチャット） |
+| Windows mizukipc | 本人の主作業機。ログインが必要なサイト、Office、Obsidian、ThinkPadへの中継、代行機 | ①接続フォルダ内のシェル（device_bash）②内蔵ブラウザ ③Computer use（デスクトップアプリ） |
+| Ubuntu ThinkPad | 常時稼働ジョブの本番機。Linuxでの実行確認 | ④mizukipc経由のSSH ⑤ThinkPad上のClaude Code（remote-control） |
+
+## 4. ThinkPadへの入り方（2通りを併用する案）
+
+### 経路A: mizukipc経由のSSH（短い作業向け・推奨のメイン）
+- このチャットから mizukipc のシェルで `ssh thinkpad "コマンド"` を実行する
+- 1つのチャットで「クラウド → Windows → ThinkPad」を通しで操作できる
+- 用途: git pull・反映スクリプト実行・ログ確認・crontab確認・`--check` 試運転
+- 必要な準備
+  - ThinkPad: `openssh-server` を有効化、**鍵認証のみ**（パスワードログイン無効）
+  - mizukipc: Claude用のSSH鍵を作り、`~/.ssh/config` に `Host thinkpad`（HostName 192.168.11.23 または Tailscale の 100.x アドレス）
+  - 外出先から使うなら両方に Tailscale（ルーターのポート開放はしない）
+- 要検証: デスクトップアプリのシェルから `ssh.exe` が鍵を使って接続できるか（`~/.ssh` はClaudeのファイル操作からは読めない保護領域だが、ssh自体は使える見込み（推測））
+
+### 経路B: ThinkPad上の Claude Code（remote-control）（長い作業向け）
+- ThinkPadで本人が `claude remote-control` を起動し、claude.ai やスマホからそのセッションを操作する
+- ThinkPadの中で直接ファイル編集・実行ができるので、時間のかかる調査・改修に向く
+- 注意: これはこのチャットとは別のセッションになる。決まったことは保管庫に書いて引き継ぐ
+- 注意: このチャット（クラウド側）からThinkPadのフォルダを借りる方式は、プラグイン限定の接続になり汎用シェルにはならない
+
+## 5. フォルダとリポジトリの決まりごと（案）
+- 作業ルートを両機でそろえる: Windows `%USERPROFILE%\kodama\`、Ubuntu `~/kodama/`
+- このチャットに接続するのは `kodama` フォルダだけ。JPKI・Documents全体・ホーム全体は接続しない
+- 各ツールはリポジトリのclone（`~/kodama/kodama-thinkpad` など）から動かし、`~/soldcheck` などへの手コピーをやめる（段階的に移行）
+- 秘密情報（APIキー・トークン）は各機の `.env` / `config.json` にだけ置き、gitに入れない
+
+## 6. 標準の作業の流れ
+1. Claude（クラウド）がブランチで改修 → テスト → PR作成
+2. 本人がPRを確認して承認（または「マージしてよい」と指示）
+3. Claude が経路Aで ThinkPad に反映: `ssh thinkpad "~/kodama/bin/deploy.sh <ツール名>"`
+   - deploy.sh の中身: git pull → 依存更新 → `--check` 試運転 → 結果表示
+4. Claude がログ・job_runs を確認し、問題なければ完了
+5. 決まったこと・結果を obsidian-vault（40_ai-memory と logs/）に記録
+
+### 用意するスクリプト（kodama-thinkpad の bin/ に置く案）
+| スクリプト | 内容 |
+|---|---|
+| `deploy.sh <ツール>` | pull・依存更新・試運転。cronの書き換えはしない |
+| `status.sh` | cron一覧、各ジョブの最終実行と結果、ディスク残量、稼働時間を1画面で表示 |
+| `logs.sh <ツール> [行数]` | 直近ログの表示（キーらしい文字列は伏せる） |
+
+## 7. 安全のルール
+- Claudeが**確認なしで行ってよい**: 読み取り（ログ・状態確認）、PR作成、deploy.sh の `--check`
+- **本人の承認が必要**: PRのマージ、本番反映、crontab・タスクスケジューラの変更、ファイル削除、sudoが要る操作、eBay・メルカリなど外部サービスへの書き込み
+- ThinkPadとmizukipcで同じジョブを同時に動かさない（代行は切り替え手順どおり）
+- ClaudeのSSH鍵は1本に限定し、不要になったら ThinkPad の `authorized_keys` から1行消せば止められるようにする
+- ポート開放はしない。外からは Tailscale のみ
+
+## 8. 導入の段階
+| 段階 | 内容 | 担当 | 目安 |
+|---|---|---|---|
+| 1 | このチャットに mizukipc の `kodama` フォルダを接続し、シェルで `git` `ssh` が動くか確認 | 本人が接続→Claudeが確認 | 5分 |
+| 2 | ThinkPadのSSH鍵認証を設定し、mizukipc から `ssh thinkpad hostname` が通るまで | Claudeが手順を出し、本人がThinkPadで実行 | 20分 |
+| 3 | deploy.sh / status.sh を作ってPR → ThinkPadに反映 | Claude | 30分 |
+| 4 | ツールの実行元をリポジトリのcloneに移行（1ツールずつ） | Claude、本人承認 | ツールごと |
+| 5 | Tailscale導入（外出先から使う場合） | 本人 | 15分 |
+| 6 | ThinkPadに Claude Code を入れ、remote-control で長い作業を試す | 本人 | 20分 |
+
+## 9. 決めること（未決定）
+1. ThinkPadへの主な入り方: 経路A（SSH）をメインにし、経路Bは長い作業だけにするか
+2. ClaudeのSSHログイン先: 今の `mizuki` ユーザー（sudoはパスワード必須のまま）か、専用ユーザーを作るか
+3. Windowsで接続する作業フォルダ: 既存の `%USERPROFILE%\kodama\` でよいか
+4. 外出先からも操作したいか（Tailscaleを入れるか）
