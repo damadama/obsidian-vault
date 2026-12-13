@@ -2,7 +2,7 @@
 created: 2026-12-14
 source: claude
 tags: [dev-environment, 設計]
-status: 導入中（SSH開通済み。パスワードSSH無効化の修正待ち）
+status: 導入中（段階1・2・5完了。次は段階3 deploy.sh / status.sh）
 ---
 # Claudeから Windows PC と Ubuntu PC を操作する設計
 
@@ -157,3 +157,4 @@ status: 導入中（SSH開通済み。パスワードSSH無効化の修正待ち
 - 接続スクリプト: `kodama/claude-ssh/tp`（Claudeは `bash ~/mnt/kodama/claude-ssh/tp 'コマンド'` で実行）。known_hosts も同じフォルダ
 - authorized_keys のClaude鍵に `from="100.78.34.59"` を追加（mizukipcのTailscale経由だけ受け付け）。バックアップ ~/.ssh/authorized_keys.bak-claude
 - 要修正: `/etc/ssh/sshd_config.d/10-claude.conf` に `\n` が文字のまま入り1行になっており、パスワードでのSSHログインがまだ有効（確認時に publickey,password と表示）。本人がsudoで書き直す
+- 2026-12-14 06:09: 10-claude.conf を本人が書き直し、パスワードSSHが拒否される（publickey のみ）ことを確認 → 段階1・2・5完了
