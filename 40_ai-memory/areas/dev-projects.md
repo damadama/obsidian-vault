@@ -30,4 +30,5 @@ tags: [ai-memory]
 - Claude用SSH鍵: C:\Users\windu\kodama\claude-ssh\id_thinkpad（ThinkPadの mizuki に登録済み、from=mizukipcのTailscale IPに限定）(2026-12)
 - SSH開通: 許可ウェブサイトに mizuki-thinkpad-t470s.taildb2a06.ts.net だけ追加で接続成功（All domains不要）。Claudeは kodama/claude-ssh/tp で接続 (2026-12)
 - Tailscale: ThinkPad 100.127.229.87、mizukipc 100.78.34.59 (2026-12)
-- ThinkPadのSSHは鍵認証のみ（パスワード・rootログイン無効を確認済み）。次は deploy.sh / status.sh 作成 (2026-12)（以前はパスワードSSHの無効化が未完了）
+- ThinkPadのSSHは鍵認証のみ（パスワード・rootログイン無効を確認済み）(2026-12)
+- status.sh（状態確認）と deploy.sh（確認／--yes反映／--rollback）を kodama-thinkpad の ops/ に作成。PR #3 が本人の承認待ち (2026-12)

@@ -2,7 +2,7 @@
 created: 2026-12-14
 source: claude
 tags: [dev-environment, 設計]
-status: 導入中（段階1・2・5完了。次は段階3 deploy.sh / status.sh）
+status: 導入中（段階3はPR #3 の承認待ち）
 ---
 # Claudeから Windows PC と Ubuntu PC を操作する設計
 
@@ -158,3 +158,13 @@ status: 導入中（段階1・2・5完了。次は段階3 deploy.sh / status.sh�
 - authorized_keys のClaude鍵に `from="100.78.34.59"` を追加（mizukipcのTailscale経由だけ受け付け）。バックアップ ~/.ssh/authorized_keys.bak-claude
 - 要修正: `/etc/ssh/sshd_config.d/10-claude.conf` に `\n` が文字のまま入り1行になっており、パスワードでのSSHログインがまだ有効（確認時に publickey,password と表示）。本人がsudoで書き直す
 - 2026-12-14 06:09: 10-claude.conf を本人が書き直し、パスワードSSHが拒否される（publickey のみ）ことを確認 → 段階1・2・5完了
+
+### 段階3: status.sh / deploy.sh（2026-12-14）
+- PR: https://github.com/damadama/kodama-thinkpad/pull/3 （本人の承認待ち。置き場所は設計案の bin/ ではなく既存の ops/）
+- `ops/status.sh`: 読み取りだけ。cron・各ツールの最終ログ（キーは伏せる）・実行中か・本番とリポの違い・バックアップ結果・ディスク・自動スリープ
+- `ops/deploy.sh <ツール>`: 確認だけ／`--yes` で反映（cronと同じロック・本番を ~/.kodama-deploy-backups に10回分保存・文法チェックとテスト・listing_assist は --check・失敗で自動復元）／`--rollback`
+  - 本番に GitHub へ入っていない手直しがあると上書きせず止まる（過去にコミットされた中身なら古いだけとみなして上書き可）
+  - crontab・config.json・ログは触らない。削除・sudo はしない
+- ThinkPadの実データで status.sh と3ツールの確認モードを試した（本番は変更なし）
+- 気づいた点: soldcheck・mercari_watch の本番に config.example.json（soldcheck は requirements.txt も）が無い。listing_assist は config.example.json と README.md がリポの方が新しい。本番crontabの mercari_watch に flock が無い。自動スリープは 'nothing' に設定済み
+- マージ後のClaudeの使い方: `bash ~/mnt/kodama/claude-ssh/tp 'bash ~/kodama-thinkpad/ops/status.sh'` など
