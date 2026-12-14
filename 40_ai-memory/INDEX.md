@@ -2,7 +2,7 @@
 name: INDEX
 description: AI記憶の索引。AIは作業の最初にこのファイルだけを読み、必要なファイルを選んで開く
 type: index
-updated: 2026-12-14
+updated: 2026-12-15
 source: claude
 tags: [ai-memory]
 ---
@@ -32,10 +32,10 @@ tags: [ai-memory]
 | areas/property-due-diligence.md | 個別物件の検討（北九州・福岡・下関、アレス上田中など） | 2026-12-08 |
 | areas/residential-location.md | 自宅選び（小倉北区・学区重視） | 2026-12-08 |
 | areas/ai-knowledge-base.md | Obsidian保管庫とAI記憶の仕組みそのもの | 2026-12-08 |
-| areas/dev-projects.md | 開発系プロジェクト（TochiMap・投資シミュレーター・アルゴ取引・2台PC操作の開発環境） | 2026-12-14 |
+| areas/dev-projects.md | 開発系プロジェクト（TochiMap・投資シミュレーター・アルゴ取引・2台PC操作の開発環境） | 2026-12-15 |
 | people/family.md | 家族構成 | 2026-12-08 |
 | topics/dev-accounts.md | GitHub・Google・Supabaseのアカウント使い分け | 2026-12-08 |
 | topics/artifacts.md | Claudeが作った成果物とリポジトリの一覧（URL付き） | 2026-12-14 |
 | topics/investing.md | 株式投資・副収入の関心 | 2026-12-08 |
 | topics/misc.md | その他（資格勉強など） | 2026-12-08 |
-| logs/ | 会話ごとの要約（grepで検索して使う） | 2026-12-14 |
+| logs/ | 会話ごとの要約（grepで検索して使う） | 2026-12-15 |

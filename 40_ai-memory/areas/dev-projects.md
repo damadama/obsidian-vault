@@ -2,7 +2,7 @@
 name: dev-projects
 description: 開発系プロジェクト（TochiMap・不動産投資シミュレーター・アルゴ取引・2台PCをClaudeで操作する開発環境）
 type: area
-updated: 2026-12-14
+updated: 2026-12-15
 aliases: [TochiMap, TōchiMap, シミュレーター, アルゴ取引]
 source: claude
 tags: [ai-memory]
@@ -32,3 +32,4 @@ tags: [ai-memory]
 - Tailscale: ThinkPad 100.127.229.87、mizukipc 100.78.34.59 (2026-12)
 - ThinkPadのSSHは鍵認証のみ（パスワード・rootログイン無効を確認済み）(2026-12)
 - status.sh（状態確認）と deploy.sh（確認／--yes反映／--rollback）を kodama-thinkpad の ops/ に作成。PR #3 は12/15にマージしThinkPadに取り込み済み。Claudeは tp 経由で `bash ~/kodama-thinkpad/ops/status.sh` を使う (2026-12)（以前は承認待ち）
+- 段階6（ThinkPadのremote-control）とWindowsのComputer useの本人用手順を作成 → [[ThinkPadとWindowsをClaudeにつなぐ手順]]。設定は本人が行う予定で未実施。12/15時点でRemote Control接続の機械は0台 (2026-12)
