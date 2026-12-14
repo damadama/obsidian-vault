@@ -2,7 +2,7 @@
 name: artifacts
 description: Claudeが作った成果物の一覧（ホワイトボード・ドキュメント・シート・アプリ・コードのリポジトリ）。中身はリンク先を開く
 type: topic
-updated: 2026-12-14
+updated: 2026-12-15
 aliases: [成果物, アーティファクト, ホワイトボード, リポジトリ一覧]
 source: claude
 tags: [ai-memory]
@@ -15,6 +15,7 @@ tags: [ai-memory]
 ## claude.ai の成果物
 | 名前 | 種類 | URL | 用途 | 日付 |
 |---|---|---|---|---|
+| 収益物件リスト（毎朝自動更新） | Googleシート | https://docs.google.com/spreadsheets/d/1bdy5CVQCuUosm-29W5wv56QvYdK3uPQB7TTost5ZTKs/edit | 条件に合う一棟物件の毎朝リスト（条件・ポータル物件・メール物件・実行ログ）。要点→[[areas/property-due-diligence]] | 2026-12-14 |
 | 出品アシスト Python定期実行化の設計 | ドキュメント | https://claude.ai/artifact/6yDZdq7oCbSMKvG684tjo5 | 出品アシストをThinkPadのPython定期実行に組み直す設計と段階。要点→[[areas/overseas-resale]] | 2026-12-13 |
 | 物販システムの全体図 | ホワイトボード | https://claude.ai/artifact/2TjRvbNgrRoozUMjKRjkYs | アプリ・Supabase・GitHub・外部サービスのつながり。要点→[[areas/overseas-resale-system]] | 2026-12-06 |
 | eBay AI組織 構築プラン | ホワイトボード | https://claude.ai/artifact/SNe6BoAT3YpkvWzndzoa4i | AI担当の役割分担と作る順番。要点→[[areas/overseas-resale-system]] | 2026-12-05 |
