@@ -99,6 +99,6 @@ tags: [ai-memory]
 - 出品アシストの監視: monitor.gs に listing_assist を追加、13時間成功がないとメール (2026-12)
 - 段階3開始: 在庫アプリの「出品アシスト」ボタンから要確認一覧（保留品と理由）を表示。保留品は24時間再チェックしない。ThinkPadに反映済み (2026-12)
 - 本人タスク: 9:20の初回定期実行の前に、デスクトップ版Claudeアプリの出品アシストを止める (2026-12)
-- 12/14 9:20の初回定期実行は二重ロック（cronのflockとプログラム内のflock）で空振り。ThinkPadのcrontabからflockを外して修正（12:59、元設定は ~/crontab.bak.20261214）、控えは kodama-thinkpad PR #4。14:20の回で動作確認する (2026-12-14)
+- 12/14 9:20の初回定期実行は二重ロック（cronのflockとプログラム内のflock）で空振り。ThinkPadのcrontabからflockを外して修正（12:59、元設定は ~/crontab.bak.20261214）、控えは kodama-thinkpad PR #4（マージ済み）。14:20の回で動作確認する (2026-12-14)
 - 設計Doc → https://claude.ai/artifact/6yDZdq7oCbSMKvG684tjo5 (2026-12)
 - 本人タスク: ThinkPad（Claude Code の remote-control）とWindows PC（Claude Duet の Computer use）をClaudeから操作できるようにする（後で実施予定）(2026-12)
