@@ -10,3 +10,4 @@ tags: [ai-memory, log]
 - ThinkPad: 公式インストーラー → claude でログイン → tmux内で ~/kodama-thinkpad から `claude remote-control --name "ThinkPad"`
 - Windows: Claude Duet アプリを入れ、設定の Computer use をオン（項目がなければWindowsはまだ非対応）
 - 実際の設定は本人の作業待ち
+- 追記(12/15 05:45): 本人がThinkPadで設定し、remote-control接続を確認（kodama-thinkpad、same-dir）。残りはWindowsのComputer use
