@@ -169,3 +169,4 @@ status: 段階1・2・3・5完了（残り: 段階4・6）
 - 気づいた点: soldcheck・mercari_watch の本番に config.example.json（soldcheck は requirements.txt も）が無い。listing_assist は config.example.json と README.md がリポの方が新しい。本番crontabの mercari_watch に flock が無い。自動スリープは 'nothing' に設定済み
 - マージ後のClaudeの使い方: `bash ~/mnt/kodama/claude-ssh/tp 'bash ~/kodama-thinkpad/ops/status.sh'` など
 - 2026-12-15 04:15: 本人の指示で PR #3 をマージ（d84f87e）。ThinkPad の ~/kodama-thinkpad に pull し、`ops/status.sh` が動くことを確認 → 段階3完了
+- 2026-12-15 04:55: 本人了承で `deploy.sh soldcheck --yes`・`deploy.sh mercari_watch --yes` を初めて本番実行（説明用ファイルの追加のみ、soldcheckはテスト6件OK）。status.sh の「違いあり」表示が消えた
