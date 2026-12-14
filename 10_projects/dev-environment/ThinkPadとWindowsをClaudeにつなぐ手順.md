@@ -55,5 +55,6 @@ claude remote-control --name "ThinkPad"
 2. Claude Duet と同じアカウントでサインイン
 3. アプリの Settings（設定）を開き、Computer use の項目をオンにする
 4. Windows 用のアプリが出ない、または設定に Computer use の項目がない場合は、Windows ではまだ使えないと判断する
+5. （2026-12-15 確認）Windows版にも「設定 > 機能 > コンピューター操作を有効化」があり、オンにした
 
 - Windows版で Computer use が使えるかは、Claudeの側では確認できていない（2026-12-15）

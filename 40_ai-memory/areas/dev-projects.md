@@ -34,4 +34,4 @@ tags: [ai-memory]
 - status.sh（状態確認）と deploy.sh（確認／--yes反映／--rollback）を kodama-thinkpad の ops/ に作成。PR #3 は12/15にマージしThinkPadに取り込み済み。Claudeは tp 経由で `bash ~/kodama-thinkpad/ops/status.sh` を使う (2026-12)（以前は承認待ち）
 - 段階6（ThinkPadのremote-control）とWindowsのComputer useの本人用手順を作成 → [[ThinkPadとWindowsをClaudeにつなぐ手順]]。(2026-12)
 - ThinkPadのremote-control接続済み: tmuxセッション claude の中で ~/kodama-thinkpad から `claude remote-control --name "ThinkPad"`、spawnモード same-dir。コンピューター名 mizuki-ThinkPad-T470s (2026-12)（以前は未接続）
-- WindowsのComputer useは本人の設定待ち (2026-12)
+- mizukipcのClaudeデスクトップアプリで「設定 > 機能 > コンピューター操作を有効化」をオン（使い方はバックグラウンド）(2026-12)（以前は本人の設定待ち）
