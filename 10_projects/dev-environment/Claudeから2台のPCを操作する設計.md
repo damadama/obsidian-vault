@@ -2,7 +2,7 @@
 created: 2026-12-14
 source: claude
 tags: [dev-environment, 設計]
-status: 導入中（段階3はPR #3 の承認待ち）
+status: 段階1・2・3・5完了（残り: 段階4・6）
 ---
 # Claudeから Windows PC と Ubuntu PC を操作する設計
 
@@ -168,3 +168,4 @@ status: 導入中（段階3はPR #3 の承認待ち）
 - ThinkPadの実データで status.sh と3ツールの確認モードを試した（本番は変更なし）
 - 気づいた点: soldcheck・mercari_watch の本番に config.example.json（soldcheck は requirements.txt も）が無い。listing_assist は config.example.json と README.md がリポの方が新しい。本番crontabの mercari_watch に flock が無い。自動スリープは 'nothing' に設定済み
 - マージ後のClaudeの使い方: `bash ~/mnt/kodama/claude-ssh/tp 'bash ~/kodama-thinkpad/ops/status.sh'` など
+- 2026-12-15 04:15: 本人の指示で PR #3 をマージ（d84f87e）。ThinkPad の ~/kodama-thinkpad に pull し、`ops/status.sh` が動くことを確認 → 段階3完了
