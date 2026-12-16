@@ -1,6 +1,6 @@
 ---
 name: overseas-resale-system
-description: 海外物販のシステム設計（全体構成・Supabaseのテーブル・SKU規則・移行フェーズ・監視・AI組織の作る順番）
+description: 海外物販のシステム設計（全体構成・Supabaseのテーブル・SKU規則・移行フェーズ・監視・AI組織の作る順番・購入者メッセージの下書きと承認送信）
 type: area
 updated: 2026-12-16
 aliases: [物販システム, DB移行, Supabase移行, AI組織, kaigai-yushutsu]
@@ -69,3 +69,8 @@ tags: [ai-memory]
 - 売上ダッシュボードの実装は kodama-zaiko（ブランチ sales-dashboard → main）。DB変更（20261211_sales_dashboard.sql）適用・ebay関数v15デプロイ・mainへのマージ（公開）は2026-12-11に完了。公開後に本人がeBayと「もう一度連携」して売上を読む許可（sell.fulfillment.readonly・sell.finances）を追加する必要あり (2026-12-10)
 - 受注の自動取り込み（2026-12-16 本人了承・設定済み）: 新しいEdge Function `ebay-sales-cron`（ebay関数の売上取り込みと同じ処理。eBayへの書き込みなし）を pg_cron `ebay_sales_every_3h`（UTC 毎3時間の7分）で呼び ebay_orders / ebay_order_lines / ebay_transactions を更新。呼び出しの合言葉は Vault `ebay_cron_token`、照合はDB関数 cron_token_ok。ebay関数本体は変更なし。kodama-zaiko リポジトリには未収録 (2026-12)（以前は提案中）
 - 購入者メッセージは今の連携の許可で Trading API GetMyMessages / GetMemberMessages を使って読める方針（本人「APIの方で」2026-12-16）。Commerce Message API は commerce.message の許可が別途必要 (2026-12)
+- 購入者メッセージの下書きと承認送信（2026-12-16 本人了承・作成）: Edge Function `ebay-messages`（v2）を pg_cron `ebay_messages_every_3h`（UTC 毎3時間の37分）で呼ぶ。GetOrders で注文の進み具合を `ebay_order_progress` に、GetMemberMessages（30日分）を `ebay_messages` に取り込み、下書きを `ebay_message_drafts` に作る。種類 kind は reply（届いたメッセージへの返信・AI作成）／order_thanks（支払い済み）／shipped（追跡番号が付いた）／delivered（配達済み・評価のお願い）。注文ごとに各種類1回。英語の本文 body_en と日本語訳 body_ja（確認用・送らない）、AIの確認ポイント notes_ja。状態 status は draft / sending / sent / failed / dismissed (2026-12)
+- 下書きを作るのは app_config `messages_since`（2026-12-16 の設定時刻）より後の出来事だけ。それ以前の3件の注文には作らない (2026-12)
+- 送信は在庫アプリの「メッセージ」画面（/messages）で「承認して送信」→確認で「送信する」を押したときだけ。自動送信なし。返信は AddMemberMessageRTQ、それ以外は AddMemberMessageAAQToPartner（本文2000文字まで・HTML不可）。送信結果は ebay_actions に message_種類 で記録 (2026-12)
+- 送信の許可は、誰にも届かない形（出品番号1・自分あて）で確認済み: eBayは許可の段階では断らず「自分には送れない」で止まった。実際に購入者へ送った確認はまだ (2026-12)
+- 画面のコードは kodama-zaiko のブランチ claude/ebay-buyer-messages（mainへの反映は本人の確認待ち）。関数・表・定時実行はSupabaseに設定済み (2026-12)

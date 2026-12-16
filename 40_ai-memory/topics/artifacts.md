@@ -2,7 +2,7 @@
 name: artifacts
 description: Claudeが作った成果物の一覧（ホワイトボード・ドキュメント・シート・アプリ・コードのリポジトリ）。中身はリンク先を開く
 type: topic
-updated: 2026-12-15
+updated: 2026-12-16
 aliases: [成果物, アーティファクト, ホワイトボード, リポジトリ一覧]
 source: claude
 tags: [ai-memory]
@@ -32,6 +32,7 @@ tags: [ai-memory]
 | リポジトリ | 公開 | 用途 |
 |---|---|---|
 | kodama-zaiko | 非公開 | 在庫管理Webアプリ（Vite＋React PWA＋Supabase、以前は Next.js と記載）。pushでCloudflare Workersに自動公開 https://kodama-zaiko.kodamashoji-jp.workers.dev |
+| kodama-zaiko ブランチ claude/ebay-buyer-messages | 非公開 | 購入者メッセージの下書き画面（/messages）と ebay-messages 関数・表の控え。mainへの反映は本人確認待ち（2026-12-16）。要点→[[areas/overseas-resale-system]] |
 | furima-img | 公開（全体図より） | 画像DLスマホアプリ・Chrome拡張・中継サーバーの控え |
 | kodama-thinkpad | 非公開 | ThinkPadのツール（soldcheck・mercari_watch・listing_assist）の毎日バックアップと手順書 HANDOVER.md。ops/status.sh・deploy.sh（PR #3、2026-12-14） |
 | obsidian-vault | 非公開 | この保管庫（AI共通のナレッジ） |

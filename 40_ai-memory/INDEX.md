@@ -27,7 +27,7 @@ tags: [ai-memory]
 | profile.md | Mizukiの基本情報（居住地・仕事・活動の全体像） | 2026-12-08 |
 | preferences.md | AIへの応答スタイルの希望 | 2026-12-08 |
 | areas/overseas-resale.md | 海外物販（兒玉商事・eBay・仕入れリサーチ・Supabase移行・ThinkPad代行・出品アシスト手順・eBay制限の状況・購入者メッセージ定型文） | 2026-12-16 |
-| areas/overseas-resale-system.md | 物販システム設計（全体構成・DBテーブル・SKU規則・移行フェーズ・AI組織・在庫管理アプリの機能・売上ダッシュボード・受注の自動取り込み） | 2026-12-16 |
+| areas/overseas-resale-system.md | 物販システム設計（全体構成・DBテーブル・SKU規則・移行フェーズ・AI組織・在庫管理アプリの機能・売上ダッシュボード・受注の自動取り込み・購入者メッセージの下書きと承認送信） | 2026-12-16 |
 | areas/real-estate-portfolio.md | 不動産投資の方針・3段階ロードマップ・金融機関・洲崎町アパート | 2026-12-08 |
 | areas/property-due-diligence.md | 個別物件の検討（北九州・福岡・下関、アレス上田中など）・毎朝の物件リスト自動化 | 2026-12-15 |
 | areas/residential-location.md | 自宅選び（小倉北区・学区重視） | 2026-12-08 |
@@ -35,7 +35,7 @@ tags: [ai-memory]
 | areas/dev-projects.md | 開発系プロジェクト（TochiMap・投資シミュレーター・アルゴ取引・2台PC操作の開発環境） | 2026-12-15 |
 | people/family.md | 家族構成 | 2026-12-08 |
 | topics/dev-accounts.md | GitHub・Google・Supabaseのアカウント使い分け | 2026-12-08 |
-| topics/artifacts.md | Claudeが作った成果物とリポジトリの一覧（URL付き） | 2026-12-15 |
+| topics/artifacts.md | Claudeが作った成果物とリポジトリの一覧（URL付き） | 2026-12-16 |
 | topics/investing.md | 株式投資・副収入の関心 | 2026-12-08 |
 | topics/misc.md | その他（資格勉強など） | 2026-12-08 |
 | logs/ | 会話ごとの要約（grepで検索して使う） | 2026-12-16 |
