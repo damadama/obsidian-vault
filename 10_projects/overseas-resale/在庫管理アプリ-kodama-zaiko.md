@@ -92,3 +92,9 @@ tags: [overseas-resale, app, kodama-zaiko, 引き継ぎ]
 - 送料ポリシーは商品価格の50ドル刻み（「$0100-$0149」など）から価格に合うものを選ぶ
 
 関連：[[物販システム構成]]、[[海外物販-概要]]、[[画像一括ダウンロードアプリ-furima-img]]
+
+## 注文の定時取り込み（2026-12-16 追加）
+
+- Edge Function `ebay-sales-cron`（`index.ts` と、ebay関数と同じ `sales.ts`）。ebay関数の `sales_sync` と同じ処理で、注文（Fulfillment API）とお金の動き（Finances API）を `ebay_orders` / `ebay_order_lines` / `ebay_transactions` に取り込む。eBayへの書き込みはしない
+- Supabase の pg_cron ジョブ `ebay_sales_every_3h`（`7 */3 * * *`、UTC）が pg_net で呼ぶ。合言葉は Vault の `ebay_cron_token`、照合は DB関数 `cron_token_ok`（service_role のみ実行可）
+- この関数のコードはまだリポジトリに入っていない（Supabase上にだけある）。sales.ts を直したときは両方の関数を入れ直すこと

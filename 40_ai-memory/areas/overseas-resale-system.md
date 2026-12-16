@@ -67,4 +67,5 @@ tags: [ai-memory]
 - 送料ラベルはeBay経由（CPaSS）で購入している（本人回答 2026-12-10）。そのためFinances APIの送料ラベルとして取れる前提 (2026-12)
 - 売上の円換算はPayoneerの実際の両替レートを使う（本人指定 2026-12-10）。アプリの「両替の記録」に出金したUSDと入金された円を入れ、その月の平均レートで換算。その月に両替がなければ直近の両替レート（なければ相場）を仮で使う (2026-12)
 - 売上ダッシュボードの実装は kodama-zaiko（ブランチ sales-dashboard → main）。DB変更（20261211_sales_dashboard.sql）適用・ebay関数v15デプロイ・mainへのマージ（公開）は2026-12-11に完了。公開後に本人がeBayと「もう一度連携」して売上を読む許可（sell.fulfillment.readonly・sell.finances）を追加する必要あり (2026-12-10)
-- 受注の自動取り込み（2026-12-16 提案中）: eBay連携は在庫アプリで済み（注文を読む許可あり、期限2028-06）なので新しいログインは不要。ebay関数の sales_sync をロボット入口で許可し、Supabaseの定時実行で3時間ごとに取り込む案。受注確認は ebay_orders を読む (2026-12)
+- 受注の自動取り込み（2026-12-16 本人了承・設定済み）: 新しいEdge Function `ebay-sales-cron`（ebay関数の売上取り込みと同じ処理。eBayへの書き込みなし）を pg_cron `ebay_sales_every_3h`（UTC 毎3時間の7分）で呼び ebay_orders / ebay_order_lines / ebay_transactions を更新。呼び出しの合言葉は Vault `ebay_cron_token`、照合はDB関数 cron_token_ok。ebay関数本体は変更なし。kodama-zaiko リポジトリには未収録 (2026-12)（以前は提案中）
+- 購入者メッセージは今の連携の許可で Trading API GetMyMessages / GetMemberMessages を使って読める方針（本人「APIの方で」2026-12-16）。Commerce Message API は commerce.message の許可が別途必要 (2026-12)
