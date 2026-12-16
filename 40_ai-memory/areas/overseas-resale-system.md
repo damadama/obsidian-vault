@@ -2,7 +2,7 @@
 name: overseas-resale-system
 description: 海外物販のシステム設計（全体構成・Supabaseのテーブル・SKU規則・移行フェーズ・監視・AI組織の作る順番）
 type: area
-updated: 2026-12-10
+updated: 2026-12-16
 aliases: [物販システム, DB移行, Supabase移行, AI組織, kaigai-yushutsu]
 links: ["[[物販システム構成]]", "[[areas/overseas-resale]]", "[[topics/artifacts]]"]
 source: claude
@@ -67,3 +67,4 @@ tags: [ai-memory]
 - 送料ラベルはeBay経由（CPaSS）で購入している（本人回答 2026-12-10）。そのためFinances APIの送料ラベルとして取れる前提 (2026-12)
 - 売上の円換算はPayoneerの実際の両替レートを使う（本人指定 2026-12-10）。アプリの「両替の記録」に出金したUSDと入金された円を入れ、その月の平均レートで換算。その月に両替がなければ直近の両替レート（なければ相場）を仮で使う (2026-12)
 - 売上ダッシュボードの実装は kodama-zaiko（ブランチ sales-dashboard → main）。DB変更（20261211_sales_dashboard.sql）適用・ebay関数v15デプロイ・mainへのマージ（公開）は2026-12-11に完了。公開後に本人がeBayと「もう一度連携」して売上を読む許可（sell.fulfillment.readonly・sell.finances）を追加する必要あり (2026-12-10)
+- 受注の自動取り込み（2026-12-16 提案中）: eBay連携は在庫アプリで済み（注文を読む許可あり、期限2028-06）なので新しいログインは不要。ebay関数の sales_sync をロボット入口で許可し、Supabaseの定時実行で3時間ごとに取り込む案。受注確認は ebay_orders を読む (2026-12)
