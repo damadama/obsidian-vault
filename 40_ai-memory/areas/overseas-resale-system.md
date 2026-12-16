@@ -73,4 +73,4 @@ tags: [ai-memory]
 - 下書きを作るのは app_config `messages_since`（2026-12-16 の設定時刻）より後の出来事だけ。それ以前の3件の注文には作らない (2026-12)
 - 送信は在庫アプリの「メッセージ」画面（/messages）で「承認して送信」→確認で「送信する」を押したときだけ。自動送信なし。返信は AddMemberMessageRTQ、それ以外は AddMemberMessageAAQToPartner（本文2000文字まで・HTML不可）。送信結果は ebay_actions に message_種類 で記録 (2026-12)
 - 送信の許可は、誰にも届かない形（出品番号1・自分あて）で確認済み: eBayは許可の段階では断らず「自分には送れない」で止まった。実際に購入者へ送った確認はまだ (2026-12)
-- 画面のコードは kodama-zaiko のブランチ claude/ebay-buyer-messages（mainへの反映は本人の確認待ち）。関数・表・定時実行はSupabaseに設定済み (2026-12)
+- 画面のコードは kodama-zaiko の main に反映し、本番アプリに公開済み（本人「公開する」2026-12-16 12:07、Cloudflareのビルド成功）。在庫画面の上の「メッセージ」ボタンから開く。関数・表・定時実行はSupabaseに設定済み (2026-12)（以前はブランチ claude/ebay-buyer-messages で確認待ち）
