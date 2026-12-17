@@ -2,7 +2,7 @@
 name: overseas-resale-system
 description: 海外物販のシステム設計（全体構成・Supabaseのテーブル・SKU規則・移行フェーズ・監視・AI組織の作る順番・購入者メッセージの下書きと承認送信）
 type: area
-updated: 2026-12-16
+updated: 2026-12-17
 aliases: [物販システム, DB移行, Supabase移行, AI組織, kaigai-yushutsu]
 links: ["[[物販システム構成]]", "[[areas/overseas-resale]]", "[[topics/artifacts]]"]
 source: claude
@@ -41,6 +41,7 @@ tags: [ai-memory]
 - 原則: AI同士は会話させずSupabaseを共通の掲示板にする。ルールで決まる仕事はプログラム、判断が要る仕事だけAI
 - 承認制から始める: 出品・価格変更・顧客返信
 - 作る順番: ①最安値チェック → ②出品（Inventory API×SKU）→ ③マネージャー（承認画面） → ④顧客メッセージ
+- 進捗の見える化: 人間向けの進捗ボード [[eBay-AI組織-進捗]]（状態表・Mermaid図）。状態が変わったらそこも更新する (2026-12)
 
 ## 在庫管理アプリ（kodama-zaiko）の主な機能・決定事項 (2026-12)
 - 一覧: チェックボックスで一括操作（ステータス変更・eBay在庫0・eBay出品終了・見送り）。「要対応（仕入れ先Sold）」は全件選択→在庫0でステータスも在庫切れ
