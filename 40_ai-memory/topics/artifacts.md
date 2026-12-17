@@ -41,3 +41,5 @@ tags: [ai-memory]
 - Edge Function `ebay`: eBay連携・在庫数変更・AIで出品文作成
 - Edge Function `furima-images`: 仕入れサイトの商品ページから画像を取る中継
 - GitHubにあるのは控え。直したらSupabaseへの再デプロイが必要
+
+- 銀行開拓リスト（Claude Sheets）: https://claude.ai/artifact/9HaN9psUoVwdaCKCHsRpLx — 融資相談先15機関の優先度・状況・相談日・条件・結果 (2026-12-17)
