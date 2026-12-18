@@ -45,3 +45,4 @@ tags: [ai-memory]
 - 銀行開拓リスト（Claude Sheets）: https://claude.ai/artifact/9HaN9psUoVwdaCKCHsRpLx — 融資相談先15機関の優先度・状況・相談日・条件・結果 (2026-12-17)
 - 不動産購入計画書（たたき台・Claude Docs）: https://claude.ai/artifact/TmScGAT3Gv5SKHWWi7wmyk — 信金・信組に初回相談で渡すA4の自己紹介と購入計画 (2026-12-18)
 - バランス大家流 戸建て投資のまとめ（Claude Docs）: https://claude.ai/artifact/BZdRF1szMunjVgK7ZVK5Hy — 考え方・物件選びの基準と北九州への当てはめ・融資・入居付け (2026-12-18)
+- 戸建て物件チェックシート（Claude Sheets）: https://claude.ai/artifact/KvQAD4AHB3bhW2fSGNnfpT — 物件ごとに利回り（リフォーム込み）・担保余力・融資条件5項目から判定（候補/要確認/条件外/見送り）＋行動目標タブ (2026-12-18)
