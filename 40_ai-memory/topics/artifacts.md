@@ -43,3 +43,4 @@ tags: [ai-memory]
 - GitHubにあるのは控え。直したらSupabaseへの再デプロイが必要
 
 - 銀行開拓リスト（Claude Sheets）: https://claude.ai/artifact/9HaN9psUoVwdaCKCHsRpLx — 融資相談先15機関の優先度・状況・相談日・条件・結果 (2026-12-17)
+- 不動産購入計画書（たたき台・Claude Docs）: https://claude.ai/artifact/TmScGAT3Gv5SKHWWi7wmyk — 信金・信組に初回相談で渡すA4の自己紹介と購入計画 (2026-12-18)
