@@ -29,7 +29,7 @@ tags: [ai-memory]
 | areas/overseas-resale.md | 海外物販（兒玉商事・eBay・仕入れリサーチ・Supabase移行・ThinkPad代行・出品アシスト手順・eBay制限の状況・購入者メッセージ定型文・粗利目標） | 2026-12-19 |
 | areas/overseas-resale-system.md | 物販システム設計（全体構成・DBテーブル・SKU規則・移行フェーズ・AI組織・在庫管理アプリの機能・売上ダッシュボード・受注の自動取り込み・購入者メッセージの下書きと承認送信・AI組織の進捗ボード） | 2026-12-17 |
 | areas/real-estate-portfolio.md | 不動産投資の方針・3段階ロードマップ・金融機関・洲崎町アパート・不動産のAI組織・家賃1億円の目標と資金計画・銀行開拓リスト | 2026-12-17 |
-| areas/property-due-diligence.md | 個別物件の検討（北九州・福岡・下関、アレス上田中など）・毎朝の物件リスト自動化 | 2026-12-15 |
+| areas/property-due-diligence.md | 個別物件の検討（北九州・福岡・下関、アレス上田中・グレース緑ヶ丘など）・毎朝の物件リスト自動化 | 2026-12-19 |
 | areas/residential-location.md | 自宅選び（小倉北区・学区重視） | 2026-12-08 |
 | areas/ai-knowledge-base.md | Obsidian保管庫とAI記憶の仕組みそのもの | 2026-12-08 |
 | areas/dev-projects.md | 開発系プロジェクト（TochiMap・投資シミュレーター・アルゴ取引・2台PC操作の開発環境） | 2026-12-15 |
